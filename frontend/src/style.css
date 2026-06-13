@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  body {
+    @apply bg-surface text-charcoal font-persian;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-gold/20 text-charcoal;
+  }
+
+  ::-webkit-scrollbar        { width: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-nude; }
+  ::-webkit-scrollbar-thumb  { @apply bg-gold/60 rounded-full; }
+}
+
+/* ─── Components ─── */
+@layer components {
+
+  /* Gold divider */
+  .divider-gold {
+    @apply w-16 h-px bg-gradient-to-l from-transparent via-gold to-transparent mx-auto my-8;
+  }
+
+  /* Section wrapper */
+  .section-wrapper {
+    @apply max-w-7xl mx-auto px-6 md:px-12 lg:px-20;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(250, 248, 245, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+  }
+
+  /* Product card */
+  .product-card {
+    @apply bg-white rounded-2xl overflow-hidden cursor-pointer;
+    box-shadow: 0 2px 20px rgba(26, 26, 26, 0.06);
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94),
+                box-shadow 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(201, 169, 110, 0.18);
+  }
+  .product-card:hover .card-image img {
+    transform: scale(1.06);
+  }
+
+  /* Btn primary */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-gold text-white font-medium text-sm
+           px-8 py-3.5 rounded-full
+           transition-all duration-300;
+  }
+  .btn-primary:hover {
+    @apply bg-charcoal shadow-lg;
+    box-shadow: 0 8px 30px rgba(201, 169, 110, 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* Btn outline */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border border-gold text-gold font-medium text-sm
+           px-8 py-3.5 rounded-full
+           transition-all duration-300;
+  }
+  .btn-outline:hover {
+    @apply bg-gold text-white;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, #f0ebe3 25%, #faf8f5 50%, #f0ebe3 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Reveal animation (added by IntersectionObserver) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
+                transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

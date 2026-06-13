@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Primary -->
+  <title>گیسو | محصولات زیبایی لوکس</title>
+  <meta name="description" content="گیسو — فروشگاه آنلاین محصولات زیبایی و آرایشی لوکس. مراقبت از پوست، مو و ناخن با برترین برندهای جهانی." />
+  <meta name="keywords" content="محصولات زیبایی, آرایشی لوکس, مراقبت پوست, گیسو" />
+  <link rel="canonical" href="https://gisoo.ir/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://gisoo.ir/" />
+  <meta property="og:title"       content="گیسو | محصولات زیبایی لوکس" />
+  <meta property="og:description" content="تجربه خرید زیبایی متفاوت با گیسو" />
+  <meta property="og:image"       content="/public/images/og-cover.jpg" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "گیسو",
+    "url": "https://gisoo.ir",
+    "description": "فروشگاه محصولات زیبایی لوکس",
+    "currenciesAccepted": "IRR",
+    "paymentAccepted": "Cash, Credit Card",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/public/icons/favicon.svg" />
+</head>
+<body class="bg-surface font-persian text-charcoal antialiased">
+
+  <!-- Navbar -->
+  <header id="navbar"></header>
+
+  <!-- Main Content -->
+  <main id="app">
+    <section id="hero"></section>
+    <section id="featured-products"></section>
+    <section id="brand-story"></section>
+    <section id="beauty-tips"></section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer"></aside>
+  <div id="cart-overlay" class="fixed inset-0 bg-charcoal/40 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
